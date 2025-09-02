@@ -17,7 +17,8 @@ module JSONXPath
       s = %({
     		"name":"John",
 		    "age":31,
-		    "city":"New York"
+		    "city":"New York",
+				"zip": null
         })
       doc = Node.parse(s)
       m = Hash(String, String).new
@@ -29,6 +30,7 @@ module JSONXPath
         "name" => "John",
         "age"  => "31",
         "city" => "New York",
+        "zip"  => ""
       }
 
       m.should eq(expected)
@@ -38,11 +40,12 @@ module JSONXPath
       s = %([
         { "name":"Ford", "models":[ "Fiesta", "Focus", "Mustang" ] },
         { "name":"BMW", "models":[ "320", "X3", "X5" ] },
-            { "name":"Fiat", "models":[ "500", "Panda" ] }
+        { "name":"Fiat", "models":[ "500", "Panda" ] },
+        null
       ])
 
       doc = Node.parse(s)
-      doc.children.size.should eq(3)
+      doc.children.size.should eq(4)
 
       m = Hash(String, Array(String)).new
       doc.children.each do |n|
@@ -62,7 +65,8 @@ module JSONXPath
 
       expected = {"Ford" => ["Fiesta", "Focus", "Mustang"],
                   "BMW"  => ["320", "X3", "X5"],
-                  "Fiat" => ["500", "Panda"]}
+                  "Fiat" => ["500", "Panda"],
+                  ""     => [] of String}
 
       m.should eq(expected)
     end

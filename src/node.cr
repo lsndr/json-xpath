@@ -53,7 +53,7 @@ module JSONXPath
       when String
         n = Node.new(NodeType::Text, level, json.as_s, json)
         add_node(n, node)
-      when Float, Bool, Int
+      when Float, Bool, Int, Nil
         n = Node.new(NodeType::Text, level, json.to_s, json)
         add_node(n, node)
       else
