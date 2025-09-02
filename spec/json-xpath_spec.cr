@@ -17,7 +17,8 @@ module JSONXPath
       s = %({
     		"name":"John",
 		    "age":31,
-		    "city":"New York"
+		    "city":"New York",
+				"zip": null
         })
       doc = Node.parse(s)
       m = Hash(String, String).new
@@ -38,7 +39,8 @@ module JSONXPath
       s = %([
         { "name":"Ford", "models":[ "Fiesta", "Focus", "Mustang" ] },
         { "name":"BMW", "models":[ "320", "X3", "X5" ] },
-            { "name":"Fiat", "models":[ "500", "Panda" ] }
+            { "name":"Fiat", "models":[ "500", "Panda" ] },
+         null
       ])
 
       doc = Node.parse(s)

@@ -37,6 +37,8 @@ module JSONXPath
       when Array
         v = json.as_a
         v.each do |vv|
+          return if vv.raw.nil?
+
           n = Node.new(NodeType::Element, level, raw: vv)
           add_node(n, node)
           parse(vv, n, level + 1)
@@ -46,6 +48,8 @@ module JSONXPath
         keys = v.keys
         keys.sort!
         keys.each do |key|
+          return if v[key].raw.nil?
+
           n = Node.new(NodeType::Element, level, key, v[key])
           add_node(n, node)
           parse(v[key], n, level + 1)
